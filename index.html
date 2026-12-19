@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảng tuần hoàn các nguyên tố hoá học</title>
+<style>
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1d2433;background:#f7f8fc}
+*{box-sizing:border-box}body{margin:0}header{padding:22px clamp(16px,4vw,48px);background:#fff;border-bottom:1px solid #e8eaf1}
+h1{margin:0;color:#c2185b;font-size:clamp(22px,3vw,32px)}header p{margin:7px 0 0;color:#647087}
+main{padding:18px clamp(12px,3vw,36px) 36px;max-width:1600px;margin:auto}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar label{font-weight:650}
+input{font:inherit;padding:10px 12px;border:1px solid #cbd1de;border-radius:9px;min-width:220px;outline-color:#c2185b}
+.filters{display:flex;gap:6px;flex-wrap:wrap}.filter{border:1px solid transparent;border-radius:8px;padding:7px 10px;background:white;cursor:pointer;color:#263047}
+.filter.active{border-color:#c2185b;box-shadow:0 0 0 1px #c2185b inset}
+.swatch{display:inline-block;width:13px;height:13px;margin-right:5px;vertical-align:-2px}
+.table-wrap{overflow:auto;background:white;border:1px solid #e5e8f0;border-radius:14px;padding:12px;box-shadow:0 5px 22px #18264a0a}
+.periodic{display:grid;grid-template-columns:28px repeat(18,minmax(54px,1fr));gap:4px;min-width:1110px}
+.group,.period{font-size:10px;color:#667085;text-align:center;align-self:center;white-space:pre-line}
+.element{height:66px;border:2px solid transparent;border-radius:7px;padding:3px 4px;cursor:pointer;text-align:center;color:#1d2433;position:relative;transition:transform .12s,opacity .12s;overflow:hidden}
+.element:hover{transform:translateY(-2px);border-color:#c2185b;z-index:2}
+.element.dim{opacity:.18;filter:grayscale(.8)}
+.element .band{height:15px;position:absolute;left:0;right:0;top:0}
+.element .z{position:absolute;top:2px;left:4px;font-size:9px;z-index:1}.element .mass{position:absolute;right:3px;top:2px;font-size:8px;z-index:1}
+.element strong{display:block;font-size:20px;margin-top:15px;line-height:22px}.element small{display:block;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fplaceholder{height:66px;border-radius:7px;background:#e6f3fa;display:grid;place-items:center;font-size:12px}
+.flabel{font-size:11px;color:#687386;display:flex;align-items:center;justify-content:flex-end;padding-right:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:#667085;font-size:12px;margin:14px 2px}
+footer{color:#778198;font-size:12px;margin:14px 2px}
+.overlay{display:none;position:fixed;inset:0;background:#020817c9;z-index:10;padding:18px;align-items:center;justify-content:center}
+.overlay.open{display:flex}.modal{width:min(1180px,100%);height:min(760px,96vh);background:#061230;border:1px solid #20345d;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 330px;color:#eef2ff;box-shadow:0 25px 80px #0008}
+#atom{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.atomarea{min-height:300px;position:relative}
+.atomhelp{position:absolute;bottom:12px;left:16px;color:#a9b6d6;font-size:11px;pointer-events:none}
+.panel{padding:16px;background:#061230;overflow:auto}.nav{display:flex;gap:7px}.btn{background:#0b1f4b;color:#eef2ff;border:0;border-radius:7px;padding:8px 11px;cursor:pointer;font:inherit}.btn:hover{background:#163a80}.close{margin-left:auto}
+.symbol{font-size:42px;font-weight:800;margin:12px 0 0}.ename{font-size:19px;font-weight:700}.vname{color:#a9b6d6;font-size:12px;margin-top:4px}
+.category{display:inline-block;color:#10203f;padding:4px 9px;border-radius:5px;font-size:11px;font-weight:700;margin:10px 0}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.count{background:#0b1f4b;border-radius:8px;padding:8px}.count b{display:block;font-size:19px}.count small{color:#a9b6d6}
+dl{display:grid;grid-template-columns:110px 1fr;gap:8px 9px;font-size:11px;margin:14px 0}dt{color:#a9b6d6}dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:6px}.toggles .on{background:#ffb347;color:#1a1000}
+.speed{font-size:11px;color:#a9b6d6;margin-top:12px}.speed input{width:100%;min-width:0;padding:0;accent-color:#ffb347}
+.note{font-size:10px;line-height:1.5;color:#a9b6d6;margin-top:10px}
+@media(max-width:760px){.modal{height:96vh;grid-template-columns:1fr;grid-template-rows:minmax(240px,44vh) 1fr}.panel{padding:12px}.symbol{font-size:30px}.ename{font-size:16px}dl{grid-template-columns:100px 1fr;gap:5px 8px}.counts{max-width:420px}.atomhelp{font-size:10px}}
+</style>
+</head><body>
+<header><h1>Bảng tuần hoàn các nguyên tố hoá học</h1><p>Bấm vào một nguyên tố để xem mô hình nguyên tử chuyển động và thông tin chi tiết.</p></header>
+<main>
+<div class="toolbar"><label for="search">Tìm:</label><input id="search" placeholder="Tên, ký hiệu hoặc số nguyên tử…"><div class="filters" id="filters"></div></div>
+<div class="table-wrap"><div class="periodic" id="periodic"></div></div>
+<div class="legend" id="legend"></div>
+<footer>Chọn một nguyên tố để mở mô hình nguyên tử Bohr tương tác. Có thể kéo để xoay, lăn/thu phóng bằng thao tác chụm hai ngón tay.</footer>
+</main>
+<div class="overlay" id="overlay"><section class="modal">
+<div class="atomarea"><canvas id="atom"></canvas><div class="atomhelp">Kéo để xoay · lăn chuột để phóng to · ← → đổi nguyên tố · Esc đóng</div></div>
+<aside class="panel"><div class="nav"><button class="btn" id="prev">←</button><button class="btn" id="next">→</button><button class="btn close" id="close">Đóng ✕</button></div>
+<div class="symbol" id="sym"></div><div class="ename" id="ename"></div><div class="vname" id="vn"></div><div class="category" id="cat"></div>
+<div class="counts"><div class="count"><b id="proton"></b><small>Proton</small></div><div class="count"><b id="neutron"></b><small>Neutron*</small></div><div class="count"><b id="electron"></b><small>Electron</small></div></div>
+<dl id="facts"></dl>
+<div class="toggles"><button class="btn on" data-toggle="play">Đang chạy</button><button class="btn on" data-toggle="shell">Vỏ cầu</button><button class="btn on" data-toggle="trail">Vệt sáng</button><button class="btn on" data-toggle="spin">Tự xoay</button></div>
+<label class="speed">Tốc độ electron <input id="speed" type="range" min=".1" max="3" step=".1" value="1"></label>
+<div class="note">* Số neutron của đồng vị phổ biến, ước tính bằng nguyên tử khối làm tròn trừ số proton. Mô hình Bohr đơn giản hoá: hạt nhân vẽ phóng to.</div>
+</aside></section></div>
+<script src="app.js"></script></body></html>
